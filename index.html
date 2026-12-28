@@ -8,42 +8,73 @@
 *{box-sizing:border-box}
 body{margin:0;background:#09080d;color:#faf8ff;font:16px/1.5 "Segoe UI",sans-serif}
 main{width:min(1060px,92%);margin:auto;padding-bottom:60px}
-header,section,li{display:flex;align-items:center}
-header,section{justify-content:space-between}
-header{padding:28px 0}
-header>img{width:128px;border-radius:6px}
+body>main>header,main>section{display:flex;align-items:center}
+body>main>header,main>section{justify-content:space-between}
+body>main>header{padding:28px 0}
+body>main>header>img{width:128px;border-radius:6px}
 a{color:inherit;text-decoration:none}
 a:hover{text-decoration:underline;text-underline-offset:4px}
 a:focus-visible{outline:3px solid #bc96ff;outline-offset:4px}
-header a{display:flex;align-items:center;gap:10px;padding:10px 17px;background:#712cf9;border-radius:10px;font-weight:600}
-header a:hover{background:#6223e1}
+body>main>header a{display:flex;align-items:center;gap:10px;padding:10px 17px;background:#712cf9;border-radius:10px;font-weight:600}
+body>main>header a:hover{background:#6223e1}
 .hero{background:linear-gradient(90deg,#181024 27%,transparent 72%),url(assets/wave.svg) right bottom / auto 100% no-repeat,radial-gradient(ellipse at 82% 52%,#441197,#140d21 70%);border:1px solid #412769;border-radius:22px;padding:48px}
-p,h1,h2,h3{margin:0}
-p,.num,section span{font:600 14px Consolas,monospace;color:#c3a2ff}
-p{letter-spacing:2px;text-transform:uppercase}
+.hero p,h1,h2,h3{margin:0}
+.hero p,.num,main>section span{font:600 14px Consolas,monospace;color:#c3a2ff}
+.hero p{letter-spacing:2px;text-transform:uppercase}
 h1{font-size:clamp(54px,8vw,92px);line-height:1.15;letter-spacing:-.06em;margin-top:12px}
 h1 span{color:#a46aff}
-section{margin:36px 0 16px}
+main>section{margin:36px 0 16px}
 h2{font-size:26px;letter-spacing:-.03em}
-ol{padding:0;margin:0;background:#131118;border:1px solid #302b39;border-radius:16px}
-li{gap:24px;padding:22px 26px}
-li+li{border-top:1px solid #302b39}
-li:hover{background:#ac82ff08}
-.num{background:#281944;padding:10px;border-radius:9px}
-h3{flex:1;font-size:18px;font-weight:600}
-.solution{width:116px;color:#c4a4ff;font-weight:600}
-li:nth-child(n+3) .solution{color:#aaa4b5;font-size:14px;font-weight:400}
-.pdf{border:1px solid #443751;border-radius:8px;padding:7px 13px;font-size:14px;font-weight:600}
+
+.lesson{background:#15121e;border:1px solid #383043;border-radius:14px;margin:12px 0}
+summary{cursor:pointer;color:#d9bdff;font-weight:600}
+.lesson>summary{display:flex;align-items:center;gap:16px;padding:20px;list-style:none;color:white;font-size:18px}
+summary::-webkit-details-marker{display:none}
+.lesson>summary:after{content:'+';margin-left:auto;color:#c39aff;font-size:24px}
+.lesson[open]>summary:after{content:'−'}
+.lesson[open],.lesson:hover{border-color:#9666ed}
+summary:focus-visible{outline:3px solid #bb93ff;border-radius:10px}
+.num{background:#30204c;padding:10px;border-radius:9px}
+.panels{display:grid;grid-template-columns:1.15fr 1fr;gap:16px;padding:0 16px 16px;align-items:start}
+.panel{min-width:0;background:#0e0c15;border-radius:12px;overflow-wrap:anywhere}
+.panel h3{display:flex;justify-content:space-between;align-items:center;background:#472386;padding:12px 16px;border-radius:12px 12px 0 0}
+.answer h3{background:#115146}
+h3 a{font-size:14px;text-decoration:underline}
+.copy,.answer>details,.answer>p{padding:16px;margin:0}
+.copy{line-height:1.65;color:#e3dfec}
+.copy h4{font-size:20px;color:#cfadff;margin:20px 0 8px}
+.copy h5{font-size:17px}
+.copy ul,.copy ol{padding-left:22px}
+.copy li{margin-bottom:10px}
+.copy figure,pre{background:#211c30;margin:12px 0;padding:12px;border-radius:8px;overflow:auto}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px}
+.garage{display:grid;grid-template-columns:repeat(4,1fr);text-align:center;font-size:24px}
+.garage span,td{border:1px solid #615672}
+.cards strong{display:block}
+iframe{width:100%;border:0;height:380px;display:block}
+.answer iframe{height:470px}
+#answer-1 iframe{height:760px}
+#answer-4 iframe{height:920px}
+@media(max-width:1020px){#answer-1 iframe{height:1300px}}
+@media(min-width:500px) and (max-width:900px){#answer-1 iframe{height:760px}}
+@media(max-width:370px){#answer-3 iframe{height:540px}}
+.answer{position:sticky;top:10px}
+.answer:has(details[open]),#answer-4{position:static}
+.jump{display:none}
+@media(max-width:900px){
+.panels{grid-template-columns:100%;padding:0 8px 8px}
+.answer{position:static}
+.jump{display:block;color:#86e7d0;padding:0 16px 14px}
+.lesson>summary{padding:12px;font-size:16px;gap:10px}
+}
 @media(max-width:700px){
-header{padding:20px 0}header>img{width:106px}
+body>main>header{padding:20px 0}body>main>header>img{width:106px}
 .hero{padding:30px 20px 94px;background-size:100% 100%,auto 68%,cover;background-position:center,right -60px bottom,center}
-p{font-size:12px}
-li{display:grid;grid-template-columns:auto 1fr auto;gap:14px;padding:16px}
-h3{grid-column:2/4;font-size:16px}
-.solution{grid-column:2;width:auto}
-section{margin-top:24px}
+.hero p{font-size:12px}
+main>section{margin-top:24px}
 }
 </style>
+
 </head>
 <body>
 <main>
@@ -56,32 +87,639 @@ section{margin-top:24px}
   <h1>Frontend<span>.</span></h1>
 </div>
 <section aria-label="Kursmaterial"><h2>Övningar</h2><span>01 — 04</span></section>
+<p>Välj en övning för att se uppgiften och lösningen på samma sida.</p>
+
+<details class="lesson">
+  <summary><span class="num">01</span>Det linjära garaget</summary>
+  <a class="jump" href="#answer-1">Till lösningen ↓</a>
+  <div class="panels">
+    <article class="panel">
+      <h3>Övning 1 <a href="http://209.209.43.21/lexicon/e-1.pdf" target="_blank" rel="noopener">PDF ↗</a></h3>
+      <div class="copy">
+
+
+<aside><strong>Fokus:</strong> Att behärska Flexbox rader, kolumner, wrapping och att fördela utrymme jämnt.</aside>
+<h4>Instruktion</h4>
+<p><strong>Uppgift:</strong> Du har fått ett parkeringsgarage i HTML med ett antal bilar. Just nu är garaget helt oorganiserat och bilarna ligger i en enda lång röra. Din uppgift är att använda Flexbox i CSS för att ställa i ordning garaget enligt följande krav:</p>
 <ol>
-    <li>
-      <span class="num">01</span>
-      <h3><a href="http://209.209.43.21/lexicon/e-1.html">Det linjära garaget</a></h3>
-      <a class="solution" href="http://209.209.43.21/lexicon/s-1.html" aria-label="Lösning 1 – Lösning">Lösning</a>
-      <a class="pdf" href="http://209.209.43.21/lexicon/e-1.pdf" aria-label="Övning 1 som PDF">PDF ↗</a>
-    </li>
-    <li>
-      <span class="num">02</span>
-      <h3><a href="http://209.209.43.21/lexicon/e-2.html">2D-garaget med CSS Grid</a></h3>
-      <a class="solution" href="http://209.209.43.21/lexicon/s-2.html" aria-label="Lösning 2 – Lösning">Lösning</a>
-      <a class="pdf" href="http://209.209.43.21/lexicon/e-2.pdf" aria-label="Övning 2 som PDF">PDF ↗</a>
-    </li>
-    <li>
-      <span class="num">03</span>
-      <h3><a href="http://209.209.43.21/lexicon/e-3.html">Det digitala parkeringsgaraget</a></h3>
-      <a class="solution" href="http://209.209.43.21/lexicon/s-3.html" aria-label="Lösning 3 – Ej tillgänglig">Ej tillgänglig</a>
-      <a class="pdf" href="http://209.209.43.21/lexicon/e-3.pdf" aria-label="Övning 3 som PDF">PDF ↗</a>
-    </li>
-    <li>
-      <span class="num">04</span>
-      <h3><a href="http://209.209.43.21/lexicon/e-4.html">Admin Dashboard för SmartParking</a></h3>
-      <a class="solution" href="http://209.209.43.21/lexicon/s-4.html" aria-label="Lösning 4 – Ej tillgänglig">Ej tillgänglig</a>
-      <a class="pdf" href="http://209.209.43.21/lexicon/e-4.pdf" aria-label="Övning 4 som PDF">PDF ↗</a>
-    </li>
+  <li>Garaget ska ha en bredd på maximalt <code>800px</code> och vara centrerat på skärmen.</li>
+  <li>Parkeringsplatserna ska ligga på rader bredvid varandra.</li>
+  <li>Om det blir för många bilar på en rad ska de automatiskt spilla över till en ny rad under (<code>flex-wrap</code>).</li>
+  <li>Det ska vara ett snyggt och jämnt avstånd (mellanrum) mellan varje parkeringsruta.</li>
+  <li>Inuti varje parkeringsruta ska bilen (🚗) vara helt centrerad både vågrätt och lodrätt.</li>
 </ol>
+<h4>Startkod (HTML)</h4>
+<aside>HTML-struktur. Den innehåller klasser för garaget, rutorna och bilarna samt lite färg-id för bilarna.<br>
+📁 Använd filen <code>Övning1.html</code></aside>
+<h4>Exempel på slutresultat</h4>
+<figure>
+  <figcaption>Flexbox Parkeringsgarage</figcaption>
+  <div class="garage" role="img" aria-label="Åtta bilar centrerade i varsin ruta på två rader">
+    <span>🚗</span><span>🚗</span><span>🚗</span><span>🚗</span>
+    <span>🚗</span><span>🚗</span><span>🚗</span><span>🚗</span>
+  </div>
+</figure>
+</div>
+    </article>
+    <article class="panel answer" id="answer-1" tabindex="-1">
+      <h3>Lösning 1</h3>
+      <p>Kursens lösning</p>
+      <iframe title="Lösning 1 – Det linjära garaget" sandbox="allow-scripts"></iframe>
+      <details>
+        <summary>Visa lösningskoden</summary>
+        <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="sv"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Flexbox Garage&lt;/title&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+    &lt;style&gt;
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            padding: 16px;
+            background: #05080f;
+            color: #f1f5f9;
+            font-family: system-ui, sans-serif;
+        }
+
+        /* Begränsa bredden och centrera garaget. */
+        .garage-container {
+            max-width: 800px;
+            margin: 32px auto;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: clamp(20px, 5vw, 32px);
+        }
+
+        /* Lägg rutorna på rader med lika stora mellanrum. */
+        .garage-floor {
+            display: flex;
+            flex-direction: row;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 16px;
+            padding: 16px;
+            background: #273545;
+            border-radius: 12px;
+        }
+
+        /* Centrera bilen längs båda axlarna. */
+        .parking-spot {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 180px;
+            height: 120px;
+            border: 2px solid white;
+            border-radius: 6px;
+            background: #39495b;
+        }
+
+        .car { font-size: 52px; line-height: 1; }
+        .blue { filter: hue-rotate(210deg); }
+        .green { filter: hue-rotate(120deg); }
+        .yellow { filter: hue-rotate(55deg); }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+    &lt;div class="garage-container"&gt;
+        &lt;h1&gt;Flexbox Parkeringsgarage&lt;/h1&gt;
+
+        &lt;div class="garage-floor"&gt;
+            &lt;div class="parking-spot"&gt;&lt;span class="car red"&gt;🚗&lt;/span&gt;&lt;/div&gt;
+            &lt;div class="parking-spot"&gt;&lt;span class="car blue"&gt;🚗&lt;/span&gt;&lt;/div&gt;
+            &lt;div class="parking-spot"&gt;&lt;span class="car green"&gt;🚗&lt;/span&gt;&lt;/div&gt;
+            &lt;div class="parking-spot"&gt;&lt;span class="car yellow"&gt;🚗&lt;/span&gt;&lt;/div&gt;
+            &lt;div class="parking-spot"&gt;&lt;span class="car red"&gt;🚗&lt;/span&gt;&lt;/div&gt;
+            &lt;div class="parking-spot"&gt;&lt;span class="car blue"&gt;🚗&lt;/span&gt;&lt;/div&gt;
+            &lt;div class="parking-spot"&gt;&lt;span class="car green"&gt;🚗&lt;/span&gt;&lt;/div&gt;
+            &lt;div class="parking-spot"&gt;&lt;span class="car yellow"&gt;🚗&lt;/span&gt;&lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+      </details>
+    </article>
+  </div>
+</details>
+
+<details class="lesson">
+  <summary><span class="num">02</span>2D-garaget med CSS Grid</summary>
+  <a class="jump" href="#answer-2">Till lösningen ↓</a>
+  <div class="panels">
+    <article class="panel">
+      <h3>Övning 2 <a href="http://209.209.43.21/lexicon/e-2.pdf" target="_blank" rel="noopener">PDF ↗</a></h3>
+      <div class="copy">
+
+
+
+<aside><strong>Fokus</strong> – Att använda tvådimensionell layout (rader OCH kolumner samtidigt), numrerade grid-linjer (<code>grid-column</code> / <code>grid-row</code>) och att bygga en dedikerad körbana mitt i garaget där inga bilar får stå.</aside>
+
+<h4>Instruktion</h4>
+<p>Du har fått i uppdrag att rita upp ett modernt, strukturerat parkeringsgarage med CSS Grid. Det räcker inte med att bilarna bara lägger sig på en rad. Garaget ska ha en strikt arkitektonisk layout.</p>
+<ol>
+<li>Garaget ska bestå av exakt <strong>3 kolumner och 3 rader</strong>.</li>
+<li>Sidokolumnerna ska vara parkeringsplatser, men den mittersta kolumnen ska vara en tom körbana (<code>road</code>) där bilarna kan köra in och ut.</li>
+<li>Du ska placera ut bilarna på specifika platser i nätet med hjälp av <code>grid-column</code> och <code>grid-row</code>.</li>
+<li><strong>Specialutmaning</strong> – Bil 5 (<code>.vip-limo</code>) är en lång limousine. Du måste använda <code>span</code> för att få den bilen att ta upp två parkeringsrutor på höjden utan att den kraschar in i körbanan!</li>
+</ol>
+<h4>Startkod (HTML)</h4>
+<p>Använd filen <code>Övning2.html</code> eller kopiera startkoden nedan. Den innehåller klasser för garaget, rutorna och bilarna samt lite färg-id för bilarna.</p>
+<details><summary>Visa startkoden</summary><pre>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;sv&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;title&gt;CSS Grid Garage&lt;/title&gt;
+    &lt;link rel=&quot;stylesheet&quot; href=&quot;garage-grid.css&quot;&gt;
+&lt;/head&gt;
+&lt;style&gt;
+    &lt;/style&gt;
+&lt;body&gt;
+
+    &lt;div class=&quot;garage-container&quot;&gt;
+        &lt;h1&gt;CSS Grid Parkeringshus (2D)&lt;/h1&gt;
+
+        &lt;div class=&quot;grid-garage&quot;&gt;
+            &lt;div class=&quot;roadway&quot;&gt;⬇️ INFART / KÖRBANA ⬆️&lt;/div&gt;
+
+            &lt;div class=&quot;parking-spot spot-1&quot;&gt;🚗&lt;/div&gt;
+            &lt;div class=&quot;parking-spot spot-2&quot;&gt;🚕&lt;/div&gt;
+            &lt;div class=&quot;parking-spot spot-3&quot;&gt;🚙&lt;/div&gt;
+            &lt;div class=&quot;parking-spot spot-4&quot;&gt;🚌&lt;/div&gt;
+            &lt;div class=&quot;parking-spot vip-limo&quot;&gt;🚐💨&lt;/div&gt; &lt;/div&gt;
+    &lt;/div&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</pre></details>
+<h4>Exempel på slutresultat</h4>
+<iframe title="Parkeringshus med fem fordon och fri körbana" srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;sv&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;title&gt;CSS Grid Garage&lt;/title&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+    &lt;style&gt;
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: grid;
+            place-items: center;
+            background: #0f172a;
+            font-family: system-ui, sans-serif;
+        }
+        .garage-container {
+            width: min(100vw, 840px);
+            padding: clamp(10px, 2vw, 20px);
+            background: #0f172a;
+            border-radius: 12px;
+            text-align: center;
+        }
+        h1 {
+            margin: 0 0 14px;
+            font-size: clamp(16px, 3vw, 20px);
+            color: #c084fc;
+        }
+        .grid-garage {
+            display: grid;
+            grid-template-columns: 1fr 1.6fr 1fr;
+            grid-template-rows: repeat(3, 72px);
+            gap: clamp(5px, 1vw, 10px);
+            padding: clamp(5px, 1.2vw, 12px);
+            background: #1e293b;
+            border: 2px solid #475569;
+            border-radius: 10px;
+        }
+        .roadway, .parking-spot {
+            display: grid;
+            place-items: center;
+            min-width: 0;
+        }
+        .roadway {
+            grid-column: 2;
+            grid-row: 1 / 4;
+            background: #0f172a;
+            border-inline: 3px dashed #e2e8f0;
+            color: #cbd5e1;
+            font-size: clamp(11px, 1.8vw, 16px);
+            font-weight: 700;
+            letter-spacing: .06em;
+        }
+        .parking-spot {
+            background: #334155;
+            border: 2px solid #94a3b8;
+            border-radius: 7px;
+            font-size: clamp(22px, 5vw, 36px);
+        }
+        .spot-1 { grid-column: 1; grid-row: 1; }
+        .spot-2 { grid-column: 3; grid-row: 1; }
+        .spot-3 { grid-column: 1; grid-row: 2; }
+        .spot-4 { grid-column: 1; grid-row: 3; }
+        .vip-limo {
+            grid-column: 3;
+            grid-row: 2 / span 2;
+            background: #3b0764;
+            border-color: #a855f7;
+            font-size: clamp(18px, 4vw, 32px);
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+    &lt;div class=&quot;garage-container&quot;&gt;
+        &lt;h1&gt;CSS Grid Parkeringshus (2D)&lt;/h1&gt;
+
+        &lt;div class=&quot;grid-garage&quot;&gt;
+            &lt;div class=&quot;roadway&quot;&gt;⬇️ INFART / KÖRBANA ⬆️&lt;/div&gt;
+
+            &lt;div class=&quot;parking-spot spot-1&quot;&gt;🚗&lt;/div&gt;
+            &lt;div class=&quot;parking-spot spot-2&quot;&gt;🚕&lt;/div&gt;
+            &lt;div class=&quot;parking-spot spot-3&quot;&gt;🚙&lt;/div&gt;
+            &lt;div class=&quot;parking-spot spot-4&quot;&gt;🚌&lt;/div&gt;
+            &lt;div class=&quot;parking-spot vip-limo&quot;&gt;🚐💨&lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;
+"></iframe>
+</div>
+    </article>
+    <article class="panel answer" id="answer-2" tabindex="-1">
+      <h3>Lösning 2</h3>
+      <p>Kursens lösning</p>
+      <iframe title="Lösning 2 – 2D-garaget med CSS Grid" sandbox="allow-scripts"></iframe>
+      <details>
+        <summary>Visa lösningskoden</summary>
+        <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="sv"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;CSS Grid Garage&lt;/title&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+    &lt;style&gt;
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: grid;
+            place-items: center;
+            background: #05080f;
+            font-family: system-ui, sans-serif;
+        }
+        .garage-container {
+            width: min(94vw, 840px);
+            padding: clamp(10px, 2vw, 20px);
+            background: #0f172a;
+            border-radius: 12px;
+            text-align: center;
+        }
+        h1 {
+            margin: 0 0 14px;
+            font-size: clamp(16px, 3vw, 20px);
+            color: #c084fc;
+        }
+        .grid-garage {
+            display: grid;
+            grid-template-columns: 1fr 1.6fr 1fr;
+            grid-template-rows: repeat(3, 72px);
+            gap: clamp(5px, 1vw, 10px);
+            padding: clamp(5px, 1.2vw, 12px);
+            background: #1e293b;
+            border: 2px solid #475569;
+            border-radius: 10px;
+        }
+        .roadway, .parking-spot {
+            display: grid;
+            place-items: center;
+            min-width: 0;
+        }
+        .roadway {
+            grid-column: 2;
+            grid-row: 1 / 4;
+            background: #0f172a;
+            border-inline: 3px dashed #e2e8f0;
+            color: #cbd5e1;
+            font-size: clamp(11px, 1.8vw, 16px);
+            font-weight: 700;
+            letter-spacing: .06em;
+        }
+        .parking-spot {
+            background: #334155;
+            border: 2px solid #94a3b8;
+            border-radius: 7px;
+            font-size: clamp(22px, 5vw, 36px);
+        }
+        .spot-1 { grid-column: 1; grid-row: 1; }
+        .spot-2 { grid-column: 3; grid-row: 1; }
+        .spot-3 { grid-column: 1; grid-row: 2; }
+        .spot-4 { grid-column: 1; grid-row: 3; }
+        .vip-limo {
+            grid-column: 3;
+            grid-row: 2 / span 2;
+            background: #3b0764;
+            border-color: #a855f7;
+            font-size: clamp(18px, 4vw, 32px);
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+    &lt;div class="garage-container"&gt;
+        &lt;h1&gt;CSS Grid Parkeringshus (2D)&lt;/h1&gt;
+
+        &lt;div class="grid-garage"&gt;
+            &lt;div class="roadway"&gt;⬇️ INFART / KÖRBANA ⬆️&lt;/div&gt;
+
+            &lt;div class="parking-spot spot-1"&gt;🚗&lt;/div&gt;
+            &lt;div class="parking-spot spot-2"&gt;🚕&lt;/div&gt;
+            &lt;div class="parking-spot spot-3"&gt;🚙&lt;/div&gt;
+            &lt;div class="parking-spot spot-4"&gt;🚌&lt;/div&gt;
+            &lt;div class="parking-spot vip-limo"&gt;🚐💨&lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+      </details>
+    </article>
+  </div>
+</details>
+
+<details class="lesson">
+  <summary><span class="num">03</span>Det digitala parkeringsgaraget</summary>
+  <a class="jump" href="#answer-3">Till lösningen ↓</a>
+  <div class="panels">
+    <article class="panel">
+      <h3>Övning 3 <a href="http://209.209.43.21/lexicon/e-3.pdf" target="_blank" rel="noopener">PDF ↗</a></h3>
+      <div class="copy">
+<p>Frontend-utveckling (HTML5, CSS3, WCAG &amp; SEO)</p>
+<h4>📋 Introduktion &amp; Bakgrund</h4>
+<p>Du har fått i uppdrag av kunden SmartParking AB att bygga klart deras digitala live-karta för ett parkeringsgarage. En tidigare utvecklare har påbörjat arbetet men har missat allt vad struktur, SEO och tillgänglighet heter. Sidan består just nu bara av anonyma <code>&lt;div&gt;</code>-boxar, saknar metadata och är helt omöjlig att navigera för en person som inte använder datormus.</p>
+<p>Din uppgift är att städa upp källkoden så att den uppfyller moderna branschstandarder för Semantik, SEO, WCAG och ARIA.</p>
+<h4>Din uppgift (Kravspecifikation)</h4>
+<h5>1. Källkods-städning (Semantisk HTML5)</h5>
+<p>Kopiera &quot;fulkoden&quot; längst ner i detta dokument. Byt ut alla osäkra och anonyma <code>&lt;div&gt;</code>-taggar mot korrekta semantiska element där det passar:</p>
+<ul><li><code>&lt;header&gt;</code> (För sidans topp/titel)</li>
+<li><code>&lt;nav&gt;</code> (För menyn)</li>
+<li><code>&lt;main&gt;</code> (För garagets unika huvudinnehåll)</li>
+</ul><ul><li><code>&lt;section&gt;</code> (För att dela upp kartan och informationsdelen)</li>
+<li><code>&lt;footer&gt;</code> (För upphovsrätten längst ner)</li>
+</ul><h5>2. Sökmotoroptimering (SEO)</h5>
+<p>Gör sidan sökbar för Google genom att konfigurera <code>&lt;head&gt;</code>-sektionen:</p>
+<ul><li>Skapa en unik och beskrivande <code>&lt;title&gt;</code> som sätter ordet &quot;Parkeringsgarage&quot; tidigt.</li>
+<li>Lägg till en <code>&lt;meta name=&quot;description&quot;&gt;</code> på ca 150 tecken som sammanfattar applikationen.</li>
+<li>Se till att sidan har en logisk rubrikhierarki (gå från <code>&lt;h1&gt;</code> till <code>&lt;h2&gt;</code>, hoppa aldrig över en nivå).</li>
+</ul><h5>3. Tillgänglighet &amp; Interaktivitet (WCAG &amp; ARIA)</h5>
+<p>Sidan måste gå att använda för alla, inklusive bilister med motoriska nedsättningar eller synskadade som använder skärmläsare:</p>
+<ul><li>Tangentbordsnavigation: Byt ut parkeringsrutorna (som just nu är <code>&lt;div&gt;</code>) mot ett element som går att tabba till naturligt med tangentbordet utan att använda JavaScript.</li>
+</ul><ul><li>Fokusindikering: Se till i din CSS att det syns extremt tydligt (t.ex. med en kraftig kontrasterande outline) vilken parkeringsruta som är markerad när man använder Tab-tangenten.</li>
+</ul><ul><li>ARIA-labels: Eftersom bil-emojin 🚗 inte förklarar allt, måste du använda <code>aria-label</code> för att skärmläsaren ska läsa upp om rutan är upptagen eller ledig (t.ex. &quot;Parkeringsruta 1: Upptagen&quot; eller &quot;Parkeringsruta 2: Ledig&quot;).</li>
+<li>Göm emojin: Använd <code>aria-hidden=&quot;true&quot;</code> på själva emojin så att skärmläsaren inte läser upp råa symboltecken.</li>
+</ul><h5>4. Godkänt-kriterium: Lighthouse Audit</h5>
+<p>När du är klar ska du köra en analys av din sida:</p>
+<ol><li>Öppna Google Chrome DevTools (F12) och gå till fliken Lighthouse.</li>
+<li>Välj kategorierna Accessibility och SEO (välj Desktop).</li>
+<li>Klicka på Analyze page load.</li>
+<li>Mål för godkänt: Du måste nå 100 poäng i både Accessibility och SEO. Om roboten klagar på något (t.ex. för små klickytor eller dålig färgkontrast), måste du åtgärda det i din CSS och köra om testet.</li>
+</ol><h4>📄 Startkod (Fulkoden som ska städas upp)</h4>
+<p>Övning3.html och övning3.css</p>
+<p>HTML filen är den enda som behöver städas</p>
+</div>
+    </article>
+    <article class="panel answer" id="answer-3" tabindex="-1">
+      <h3>Lösning 3</h3>
+      <p>Eget lösningsförslag · Kursens lösning saknas.</p>
+      <iframe title="Lösning 3 – Det digitala parkeringsgaraget" sandbox="allow-scripts"></iframe>
+      <details>
+        <summary>Visa lösningskoden</summary>
+        <pre><code>&lt;!doctype html&gt;
+&lt;html lang="sv"&gt;
+&lt;head&gt;
+&lt;meta charset="utf-8"&gt;
+&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+&lt;title&gt;Parkeringsgarage – SmartParking, plan A&lt;/title&gt;
+&lt;meta name="description" content="Se vilka platser som är lediga på plan A i SmartParkings parkeringsgarage. Välj en ruta på kartan för att kontrollera platsens nummer och status."&gt;
+&lt;style&gt;
+body{background:#10101c;color:white;font:16px/1.5 system-ui;margin:18px}
+h1{font-size:23px}
+a{color:#d8baff}
+.map{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+button{background:#164f42;color:white;border:2px solid #65dfbc;border-radius:8px;padding:14px 0;font:inherit}
+.busy{background:#393344;border-color:#938ca1}
+:focus-visible{outline:4px solid #ffdc61;outline-offset:2px}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;header&gt;
+&lt;h1&gt;SmartParking · Plan A&lt;/h1&gt;
+&lt;nav&gt;&lt;a href="#map"&gt;Karta&lt;/a&gt; · &lt;a href="#info"&gt;Information&lt;/a&gt;&lt;/nav&gt;
+&lt;/header&gt;
+&lt;main&gt;
+&lt;section id="map"&gt;
+&lt;h2&gt;Parkeringskarta&lt;/h2&gt;
+&lt;div class="map"&gt;
+&lt;button class="busy" aria-label="Parkeringsruta 1: Upptagen"&gt;&lt;span aria-hidden="true"&gt;🚗&lt;/span&gt; 1 · Upptagen&lt;/button&gt;
+&lt;button aria-label="Parkeringsruta 2: Ledig"&gt;2 · Ledig&lt;/button&gt;
+&lt;button aria-label="Parkeringsruta 3: Ledig"&gt;3 · Ledig&lt;/button&gt;
+&lt;button class="busy" aria-label="Parkeringsruta 4: Upptagen"&gt;&lt;span aria-hidden="true"&gt;🚗&lt;/span&gt; 4 · Upptagen&lt;/button&gt;
+&lt;/div&gt;
+&lt;/section&gt;
+&lt;section id="info"&gt;
+&lt;h2&gt;Information&lt;/h2&gt;
+&lt;p role="status"&gt;Välj en ruta för att visa dess status.&lt;/p&gt;
+&lt;/section&gt;
+&lt;/main&gt;
+&lt;footer&gt;© SmartParking AB&lt;/footer&gt;
+&lt;script&gt;
+for (const spot of document.querySelectorAll('button')) {
+  spot.onclick = () =&gt; {
+    document.querySelector('[role=status]').textContent = spot.ariaLabel;
+  };
+}
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+      </details>
+    </article>
+  </div>
+</details>
+
+<details class="lesson">
+  <summary><span class="num">04</span>Admin Dashboard för SmartParking</summary>
+  <a class="jump" href="#answer-4">Till lösningen ↓</a>
+  <div class="panels">
+    <article class="panel">
+      <h3>Övning 4 <a href="http://209.209.43.21/lexicon/e-4.pdf" target="_blank" rel="noopener">PDF ↗</a></h3>
+      <div class="copy">
+
+<p>Fokus: CSS-ramverk (Bootstrap 5 eller Tailwind CSS) • Grid, Komponenter, Semantisk HTML &amp; WCAG</p>
+<aside>Uppdragsbeskrivning: Kunden SmartParking vill ha en responsiv instrumentpanel (dashboard) där garagepersonalen kan övervaka beläggningen, se de senaste transaktionerna och hantera felanmälda parkeringsrutor. Sidan ska se proffsig ut, fungera på både mobil och desktop och klara Lighthouse tillgänglighetstest. Du väljer själv om du vill bygga med Bootstrap 5 eller Tailwind CSS (inlämning av minst en av varianterna – eller båda för extra utmaning!).</aside>
+<h4>Kravspecifikation (Nivå 1)</h4>
+<h5>1. Sidans layout (Grid &amp; Navigering)</h5>
+<p>Sidan ska ha en Sidebar (vänstermeny) på desktop som döljs eller flyttas till toppen på mobilen.</p>
+<p>Hela layouten ska byggas responsivt med <code>container-fluid</code> , .row och .col-* (Bootstrap) eller flex / grid med brytpunkter som md:w-1/4 och md:flex-row (Tailwind).</p>
+<p>Semantikkrav: Sidofältet ska använda <code>&lt;nav&gt;</code> , toppen <code>&lt;header&gt;</code> och huvudinnehållet ska ligga i <code>&lt;main&gt;</code> .</p>
+<h5>2. Nyckeltal (Cards &amp; Badges)</h5>
+<p>Högst upp på instrumentpanelen ska det finnas tre statistikkort bredvid varandra (som staplas på mobilen):</p>
+<ul><li>Kort 1: Totala intäkter idag (t.ex. ”4 500 kr”).</li>
+<li>Kort 2: Aktuell beläggning (t.ex. ”87%”).</li>
+<li>Kort 3: Felanmälda rutor. Här ska det finnas en röd badge som visar antalet (t.ex. ”1 st” eller ”Åtgärd krävs”).</li>
+</ul><h5>3. Tabell över senaste parkeringar (Tables)</h5>
+<p>Skapa en snygg, responsiv tabell (t.ex. .table , .table-striped , .table-hover i Bootstrap eller motsvarande Tailwind-klasser) som visar de 5 senaste bilarna som parkerat. Tabellen ska innehålla:</p>
+<ul><li>Registreringsnummer</li>
+<li>Tidpunkt (Incheckad)</li>
+<li>Parkeringsrutans nummer</li>
+<li>Status – en grön badge för ”Aktiv” eller en grå badge för ”Avslutad”.</li>
+</ul><h5>4. Felanmälan &amp; Åtgärd (Modals &amp; Buttons)</h5>
+<p>Skapa en sektion där personalen kan se felanmälda rutor (t.ex. ”Ruta 14: Laddstolpe ur funktion (Kortslutning)”).</p>
+<p>Bredvid felanmälan ska det finnas en röd knapp (t.ex. .btn .btn-danger eller bg-red-700 text-white ) med texten ”Markera som åtgärdad” eller ”Åtgärda”.</p>
+<p>När man klickar på knappen ska en Modal / Popup öppnas som frågar: ”Vill du markera denna ruta som reparerad?” med en Stäng- och en Bekräfta-knapp.</p>
+<h4>WCAG &amp; Tillgänglighets-utmaning (Nivå 2)</h4>
+<p>Detta är extra utöver Nivå 1. För att få godkänt på Nivå 2 räcker det inte att det ser snyggt ut – då gäller följande:</p>
+<ul><li>Alla ikoner eller knappar som bara har en symbol har ett tydligt <code>aria-label</code> .</li>
+<li>När modalen öppnas ska tangentbordsfokus flyttas till den (Bootstraps inbyggda modal sköter detta, men se till att du inte blockerar det).</li>
+<li>Kör Lighthouse i Chrome DevTools och säkerställ att färgkontrasten mellan text, badges och bakgrund håller WCAG-kraven.</li>
+</ul><h4>Exempel på slutresultat (Mockup)</h4>
+<figure><strong>SmartParking Admin</strong><p>Översikt (Dashboard) · Kameravyer · Prisinställningar</p>
+<h5>Garageplan A – Status</h5>
+<div class="cards"><div>INTÄKTER IDAG<strong>4 500 kr</strong></div><div>AKTUELL BELÄGGNING<strong>87%</strong></div><div>FELANMÄLDA RUTOR<strong>1 st</strong><mark class="red">Åtgärd krävs</mark></div></div><h5>Senaste aktivitet</h5>
+<table><tr><th>Reg-nr</th>
+<th>Tidpunkt (In)</th>
+<th>Ruta</th>
+<th>Status</th>
+</tr><tr><td>ABC-123</td>
+<td>14:22</td>
+<td>Ruta 04</td>
+<td><mark>Aktiv</mark></td>
+</tr><tr><td>XYZ-987</td>
+<td>14:05</td>
+<td>Ruta 19</td>
+<td><mark>Aktiv</mark></td>
+</tr><tr><td>KML-442</td>
+<td>13:58</td>
+<td>Ruta 12</td>
+<td><mark class="off">Avslutad</mark></td>
+</tr><tr><td>LZX-757</td>
+<td>11:23</td>
+<td>Ruta 11</td>
+<td><mark>Aktiv</mark></td>
+</tr><tr><td>ULL-147</td>
+<td>10:57</td>
+<td>Ruta 01</td>
+<td><mark>Aktiv</mark></td>
+</tr></table><h5>Aktuella felanmälningar</h5>
+<p>Ruta 14: Laddstolpe ur funktion (Kortslutning). <mark class="red">Markera som åtgärdad</mark></p>
+<figcaption>© 2026 SmartParking AB — Internkontroll</figcaption>
+</figure><footer>Frontend-utveckling .NET HT-2026 • Övning 4 – SmartParking Admin Dashboard • Inlämning: minst en variant (Bootstrap eller Tailwind)</footer>
+</div>
+    </article>
+    <article class="panel answer" id="answer-4" tabindex="-1">
+      <h3>Lösning 4</h3>
+      <p>Eget lösningsförslag · Kursens lösning saknas.</p>
+      <iframe title="Lösning 4 – Admin Dashboard för SmartParking"></iframe>
+      <details>
+        <summary>Visa lösningskoden</summary>
+        <pre><code>&lt;!doctype html&gt;
+&lt;html lang="sv"&gt;
+&lt;head&gt;
+&lt;meta charset="utf-8"&gt;
+&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+&lt;title&gt;SmartParking – Admin&lt;/title&gt;
+&lt;link rel="stylesheet" href="assets/bootstrap-grid.min.css"&gt;
+&lt;style&gt;
+*{box-sizing:border-box}
+body{background:#11101c;color:white;font:15px/1.5 system-ui;margin:0}
+header,nav,main{padding:14px}
+header,nav,article,dialog{background:#28233c;color:white}
+a{color:#eadfff;display:inline-block;margin:4px}
+h1{font-size:22px}
+h2{font-size:18px}
+article{padding:12px;border-radius:10px;height:100%}
+strong{display:block;font-size:20px}
+table{width:100%;text-align:left;font-size:14px}
+td,th{padding:6px 2px;border-bottom:1px solid #514865}
+span,button{background:#50495f;color:white;padding:4px;border-radius:5px;border:0}
+.active{background:#136147}
+.danger{background:#ae203f}
+button{font:inherit;padding:9px;cursor:pointer}
+dialog{border:1px solid #9584c0;border-radius:10px}
+dialog::backdrop{background:#000b}
+:focus-visible{outline:3px solid #ffdc61}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;header&gt;SmartParking Admin&lt;/header&gt;
+&lt;div class="container-fluid"&gt;
+&lt;div class="row"&gt;
+&lt;nav class="col-md-3"&gt;&lt;a href="#overview"&gt;Översikt&lt;/a&gt; &lt;a href="#history"&gt;Aktivitet&lt;/a&gt; &lt;a href="#issues"&gt;Felanmälan&lt;/a&gt;&lt;/nav&gt;
+&lt;main class="col-md-9"&gt;
+&lt;h1 id="overview"&gt;Garageplan A&lt;/h1&gt;
+&lt;div class="row g-2"&gt;
+&lt;div class="col-sm-4"&gt;&lt;article&gt;Intäkter idag&lt;strong&gt;4 500 kr&lt;/strong&gt;&lt;/article&gt;&lt;/div&gt;
+&lt;div class="col-sm-4"&gt;&lt;article&gt;Beläggning&lt;strong&gt;87 %&lt;/strong&gt;&lt;/article&gt;&lt;/div&gt;
+&lt;div class="col-sm-4"&gt;&lt;article&gt;Felanmälningar&lt;strong&gt;&lt;span id="count" class="danger"&gt;1 st&lt;/span&gt;&lt;/strong&gt;&lt;/article&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;h2 id="history"&gt;Senaste aktivitet&lt;/h2&gt;
+&lt;table&gt;
+&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Reg-nr&lt;/th&gt;&lt;th&gt;In&lt;/th&gt;&lt;th&gt;Ruta&lt;/th&gt;&lt;th&gt;Status&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;&lt;td&gt;ABC-123&lt;/td&gt;&lt;td&gt;14:22&lt;/td&gt;&lt;td&gt;04&lt;/td&gt;&lt;td&gt;&lt;span class="active"&gt;Aktiv&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;XYZ-987&lt;/td&gt;&lt;td&gt;14:05&lt;/td&gt;&lt;td&gt;19&lt;/td&gt;&lt;td&gt;&lt;span class="active"&gt;Aktiv&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;KML-442&lt;/td&gt;&lt;td&gt;13:58&lt;/td&gt;&lt;td&gt;12&lt;/td&gt;&lt;td&gt;&lt;span&gt;Avslutad&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;LZX-757&lt;/td&gt;&lt;td&gt;11:23&lt;/td&gt;&lt;td&gt;11&lt;/td&gt;&lt;td&gt;&lt;span class="active"&gt;Aktiv&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;ULL-147&lt;/td&gt;&lt;td&gt;10:57&lt;/td&gt;&lt;td&gt;01&lt;/td&gt;&lt;td&gt;&lt;span class="active"&gt;Aktiv&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;section id="issues"&gt;
+&lt;h2&gt;Felanmälningar&lt;/h2&gt;
+&lt;p role="status"&gt;Ruta 14: Laddstolpe ur funktion.&lt;/p&gt;
+&lt;button id="repair" class="danger"&gt;Markera som åtgärdad&lt;/button&gt;
+&lt;/section&gt;
+&lt;dialog aria-labelledby="question"&gt;
+&lt;form method="dialog"&gt;
+&lt;p id="question"&gt;Vill du markera denna ruta som reparerad?&lt;/p&gt;
+&lt;button autofocus&gt;Stäng&lt;/button&gt;
+&lt;button value="yes" class="active"&gt;Bekräfta&lt;/button&gt;
+&lt;/form&gt;
+&lt;/dialog&gt;
+&lt;/main&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;script&gt;
+const dialog = document.querySelector('dialog');
+const repair = document.querySelector('#repair');
+repair.onclick = () =&gt; dialog.showModal();
+dialog.onclose = () =&gt; {
+  if (dialog.returnValue !== 'yes') return;
+  document.querySelector('#count').replaceWith('0 st');
+  document.querySelector('[role=status]').textContent = 'Ruta 14 är åtgärdad.';
+  repair.hidden = true;
+};
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+      </details>
+    </article>
+  </div>
+</details>
 </main>
+<script>
+// Render the same source that visitors can read, in an isolated document.
+for (const lesson of document.querySelectorAll('.lesson')) {
+  lesson.addEventListener('toggle', () => {
+    const preview = lesson.querySelector('.answer iframe');
+    if (lesson.open && !preview.srcdoc) {
+      preview.srcdoc = lesson.querySelector('.answer code').textContent;
+    }
+  });
+}
+</script>
 </body>
 </html>
