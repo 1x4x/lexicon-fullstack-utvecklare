@@ -73,6 +73,14 @@ body>main>header{padding:20px 0}body>main>header>img{width:106px}
 .hero p{font-size:12px}
 main>section{margin-top:24px}
 }
+.answer pre{background:#100d19;border:1px solid #393049;line-height:1.6;tab-size:2}
+.answer code{font-family:Consolas,monospace;color:#f0ebfb}
+.token.comment,.token.doctype{color:#aba1bf}
+.token.tag,.token.selector,.token.keyword{color:#d39cff}
+.token.attr-name,.token.property,.token.function{color:#82d8ff}
+.token.attr-value,.token.string,.token.url{color:#92efbd}
+.token.number,.token.boolean,.token.operator,.token.important{color:#ffc383}
+.token.punctuation{color:#c6bbdc}
 </style>
 
 </head>
@@ -710,13 +718,18 @@ dialog.onclose = () =&gt; {
   </div>
 </details>
 </main>
+<script src="assets/prism.min.js" data-manual></script>
 <script>
 // Render the same source that visitors can read, in an isolated document.
 for (const lesson of document.querySelectorAll('.lesson')) {
+  const source = lesson.querySelector('.answer code');
+  source.classList.add('language-markup');
+  if (window.Prism) Prism.highlightElement(source);
+
   lesson.addEventListener('toggle', () => {
     const preview = lesson.querySelector('.answer iframe');
     if (lesson.open && !preview.srcdoc) {
-      preview.srcdoc = lesson.querySelector('.answer code').textContent;
+      preview.srcdoc = source.textContent;
     }
   });
 }
