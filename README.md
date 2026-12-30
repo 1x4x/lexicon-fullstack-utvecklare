@@ -2,7 +2,7 @@
 
 # Fullstackutvecklare · 05 Frontend
 
-[↗ Mina Lösningar Live på VPS](http://209.209.43.21/)
+[↗ Mina Lösningar Live](http://209.209.43.21/lexicon/)
 
 Här hittar du fyra övningar från Lexicons frontendkurs. Du börjar med att ordna parkeringsplatser på en rad med Flexbox och avslutar med att bygga en administratörsvy för SmartParking.
 
