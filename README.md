@@ -7,7 +7,9 @@ Här hittar du fyra övningar från Lexicons frontendkurs. Du börjar med att or
 [📚 Kursmaterial](#kursmaterial) · [💻 Kör lokalt](#kör-lokalt) · [↗ Kursens GitHub-repo](https://github.com/1x4x/lexicon-fullstack-developer-05-frontend)
 
 ## Walters Lösningar
+~~~sh
 [↗ Mina Lösningar Live](http://209.209.43.21/lexicon/)
+~~~
 
 ## Kursmaterial
 
